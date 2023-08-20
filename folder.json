@@ -1,13 +1,8 @@
 {
-    "type": "script",
-    "description": "Arknights-start",
-    "store": {},
-    "modes": [
-        3
-    ],
-    "usageCount": 7,
-    "prompt": false,
-    "omitTrigger": false,
+    "type": "folder",
+    "title": "Games",
+    "modes": [],
+    "usageCount": 0,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],
@@ -19,10 +14,10 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": "<enter>"
+        "hotKey": null
     },
     "filter": {
-        "regex": "^Arknights.*Genymotion$",
+        "regex": null,
         "isRecursive": false
     }
 }
