@@ -12,4 +12,4 @@ elif MODE==1:
         x2=1420
         y1=34
         y2=99
-        system.exec_command("adb shell input tap "+randrange(x1,x2)+" "+rand_range(y1,y2))
+        system.exec_command("adb shell input tap "+str(randrange(x1,x2))+" "+str(randrange(y1,y2)))
