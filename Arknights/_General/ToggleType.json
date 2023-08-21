@@ -1,0 +1,31 @@
+{
+    "type": "script",
+    "description": "ToggleType",
+    "store": {
+        "ArknightsMode": 0,
+        "akmode": 0
+    },
+    "modes": [
+        3
+    ],
+    "usageCount": 20,
+    "prompt": false,
+    "omitTrigger": false,
+    "showInTrayMenu": false,
+    "abbreviation": {
+        "abbreviations": [],
+        "backspace": true,
+        "ignoreCase": false,
+        "immediate": false,
+        "triggerInside": false,
+        "wordChars": "[\\w]"
+    },
+    "hotkey": {
+        "modifiers": [],
+        "hotKey": "<f1>"
+    },
+    "filter": {
+        "regex": null,
+        "isRecursive": false
+    }
+}
