@@ -1,6 +1,6 @@
 {
     "type": "folder",
-    "title": "Farming",
+    "title": "_main",
     "modes": [],
     "usageCount": 0,
     "showInTrayMenu": false,
@@ -17,7 +17,7 @@
         "hotKey": null
     },
     "filter": {
-        "regex": "^Arknights.*Genymotion$",
-        "isRecursive": true
+        "regex": null,
+        "isRecursive": false
     }
 }

@@ -1,13 +1,8 @@
 {
-    "type": "script",
-    "description": "arknights-farming",
-    "store": {},
-    "modes": [
-        3
-    ],
-    "usageCount": 6,
-    "prompt": false,
-    "omitTrigger": false,
+    "type": "folder",
+    "title": "_settings",
+    "modes": [],
+    "usageCount": 17,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],
@@ -19,7 +14,7 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": "<tab>"
+        "hotKey": null
     },
     "filter": {
         "regex": null,
