@@ -1,14 +1,9 @@
 {
     "type": "script",
-    "description": "ToggleType",
-    "store": {
-        "ArknightsMode": 0,
-        "akmode": 0
-    },
-    "modes": [
-        3
-    ],
-    "usageCount": 20,
+    "description": "arknights.stage1.retreat",
+    "store": {},
+    "modes": [],
+    "usageCount": 0,
     "prompt": false,
     "omitTrigger": false,
     "showInTrayMenu": false,
@@ -22,7 +17,7 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": "<f1>"
+        "hotKey": null
     },
     "filter": {
         "regex": null,

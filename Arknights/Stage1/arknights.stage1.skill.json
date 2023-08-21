@@ -1,10 +1,8 @@
 {
     "type": "script",
-    "description": "Farming",
+    "description": "arknights.stage1.skill",
     "store": {},
-    "modes": [
-        3
-    ],
+    "modes": [],
     "usageCount": 0,
     "prompt": false,
     "omitTrigger": false,
@@ -19,7 +17,7 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": "<tab>"
+        "hotKey": null
     },
     "filter": {
         "regex": null,

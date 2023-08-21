@@ -1,11 +1,8 @@
 {
-    "type": "script",
-    "description": "Stage1-Retreat",
-    "store": {},
+    "type": "folder",
+    "title": "_Settings",
     "modes": [],
-    "usageCount": 0,
-    "prompt": false,
-    "omitTrigger": false,
+    "usageCount": 17,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],
