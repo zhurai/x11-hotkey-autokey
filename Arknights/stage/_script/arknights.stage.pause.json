@@ -1,9 +1,9 @@
 {
     "type": "script",
-    "description": "arknights.stage1.speed",
+    "description": "arknights.stage.pause",
     "store": {},
     "modes": [],
-    "usageCount": 37,
+    "usageCount": 0,
     "prompt": false,
     "omitTrigger": false,
     "showInTrayMenu": false,
