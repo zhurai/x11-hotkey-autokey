@@ -5,7 +5,11 @@
     "modes": [
         3
     ],
+<<<<<<< HEAD
     "usageCount": 120,
+=======
+    "usageCount": 0,
+>>>>>>> refs/remotes/origin/master
     "prompt": false,
     "omitTrigger": false,
     "showInTrayMenu": false,
