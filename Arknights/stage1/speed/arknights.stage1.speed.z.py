@@ -1,0 +1,1 @@
+engine.run_script("arknights.stage1.speed")
