@@ -2,9 +2,7 @@
     "type": "script",
     "description": "arknights.stage1.speed",
     "store": {},
-    "modes": [
-        3
-    ],
+    "modes": [],
     "usageCount": 37,
     "prompt": false,
     "omitTrigger": false,
@@ -19,7 +17,7 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": "4"
+        "hotKey": null
     },
     "filter": {
         "regex": null,
