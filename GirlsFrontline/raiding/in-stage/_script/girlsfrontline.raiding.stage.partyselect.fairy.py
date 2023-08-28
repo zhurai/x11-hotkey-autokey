@@ -12,8 +12,8 @@ if MODE==0:
   pass
 elif MODE==1:
   # range 1175,393 -> 1247,409
-  x1=10
-  x2=141
-  y1=574
-  y2=606
+  x1=1175
+  x2=1247
+  y1=393
+  y2=409
   system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
