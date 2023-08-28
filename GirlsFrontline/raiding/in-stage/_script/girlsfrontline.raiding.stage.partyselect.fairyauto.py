@@ -1,5 +1,5 @@
 # assume 1280x720
-# Party select fairy button
+# Party selected fairy button
 
 MODE=store.get_global_value("gflmode")
 import re

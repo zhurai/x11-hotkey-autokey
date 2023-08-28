@@ -1,5 +1,5 @@
 # assume 1280x720
-# Party select manual fairy button (activate/deactivate fairy skill no matter the auto setting)
+# Party selected manual fairy button (activate/deactivate fairy skill no matter the auto setting)
 
 MODE=store.get_global_value("gflmode")
 import re
