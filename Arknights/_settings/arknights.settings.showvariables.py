@@ -1,29 +1,35 @@
-STAGEMODE=store.get_global_value("akstagemode")
-MODE=store.get_global_value("akmode")
+WINDOW_NAME=window.get_active_title()
 import re
-PATTERN=re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
-TITLE=window.get_active_title()
-DEVICE=re.search(PATTERN,TITLE).group()
+DEVICE_PATTERN=re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
+DEVICE=re.search(DEVICE_PATTERN,WINDOW_NAME).group()
+INITIAL_PATTERN=re.compile(r'^Arknights - Genymotion - .* - (.*)$')
+INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME).group(1)
+
+if INITIAL is not None:
+  # Initialization needed
+  STAGEMODE="StandardKB"
+  MODE="Default"
+  NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|Initial|"+MODE+" - "+STAGEMODE+"|g'")
+  system.exec_command("xdotool search --name \""+WINDOW_NAME+"\" set_window --name \""+NEW_WINDOW_NAME+"\"")
+else:
+  # Initialization not needed, just display current information
+  WINDOW_PATTERN=re.compile(r'^Arknights - Genymotion - .* - (.*) - (.*)$')
+  MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
+  STAGEMODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(2)
 
 match STAGEMODE:
-  case None:
-    store.set_global_value("akstagemode",0)
-    STAGEMODE=store.get_global_value("akstagemode")
-    STAGEMODE_STR="Standard Keyboard Layout"
-  case 0:
-    STAGEMODE_STR="Standard Keyboard Layout"
-  case 1:
-    STAGEMODE_STR="Alternate Keyboard Layout"
+  case "StandardKB":
+    STAGEMODE_STR="Standard KB Layout"
+  case "AlternateKB":
+    STAGEMODE_STR="Alternate KB Layout"
 
 match MODE:
-  case None:
-    store.set_global_value("akmode",0)
-    MODE=store.get_global_value("akmode")
-    MODE_STR="Farming Type Layout"
-  case 0:
-    MODE_STR="Farming Type Layout"
-  case 1:
-    MODE_STR="Raiding Type Layout"
+  case "Default":
+    MODE_STR="No Type"
+  case "Farming":
+    MODE_STR="Farming Type"
+  case "Raiding":                                                       
+    MODE_STR="Raiding Type"
 
-payload='akmode='+str(MODE)+" ("+str(MODE_STR)+')\n'+'akstagemode='+str(STAGEMODE)+" ("+str(STAGEMODE_STR)+')\n'+"device="+str(DEVICE)
+payload='Mode='+str(MODE)+" ("+str(MODE_STR)+')\n'+'KBLayout='+str(STAGEMODE)+" ("+str(STAGEMODE_STR)+')\n'+"device="+str(DEVICE)
 system.exec_command('notify-send "autokey-arknights" "'+payload+'"')
