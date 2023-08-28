@@ -11,7 +11,7 @@ from random import randrange
 if MODE==0:
   pass
 elif MODE==1:
-  # range 1091,535 ~ 1270,586
+  # range 1091,535 -> 1270,586
   x1=1091
   x2=1270
   y1=535
