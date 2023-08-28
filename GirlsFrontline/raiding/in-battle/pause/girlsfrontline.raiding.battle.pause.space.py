@@ -1,0 +1,1 @@
+engine.run_script("girlsfrontline.raiding.battle.pause")
