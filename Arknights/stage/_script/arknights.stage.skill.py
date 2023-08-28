@@ -1,4 +1,6 @@
 # assume 1600x900
+# Skill button
+
 MODE=store.get_global_value("akmode")
 STAGEMODE=store.get_global_value("akstagemode")
 import re
