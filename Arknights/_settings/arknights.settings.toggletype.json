@@ -1,10 +1,7 @@
 {
     "type": "script",
     "description": "arknights.settings.toggletype",
-    "store": {
-        "ArknightsMode": 0,
-        "akmode": 0
-    },
+    "store": {},
     "modes": [
         3
     ],
