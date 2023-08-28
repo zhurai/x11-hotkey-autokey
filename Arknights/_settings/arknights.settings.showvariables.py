@@ -25,5 +25,5 @@ match MODE:
   case 1:
     MODE_STR="Raiding Type Layout"
 
-payload='akmod='+str(MODE)+" ("+str(MODE_STR)+')\n'+'akstagemode='+str(STAGEMODE)+" ("+str(STAGEMODE_STR)+')\n'+"device="+str(DEVICE)
+payload='akmode='+str(MODE)+" ("+str(MODE_STR)+')\n'+'akstagemode='+str(STAGEMODE)+" ("+str(STAGEMODE_STR)+')\n'+"device="+str(DEVICE)
 system.exec_command('notify-send "autokey-arknights" "'+payload+'"')
