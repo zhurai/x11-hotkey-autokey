@@ -1,23 +1,27 @@
-# Declare initial variables
-MODE = store.get_global_value("gflmode")
-
-# Preparation for getting the device ID
+WINDOW_NAME=window.get_active_title()
 import re
-PATTERN = re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
-TITLE = window.get_active_title()
-DEVICE = re.search(PATTERN,TITLE).group()
+DEVICE_PATTERN=re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
+DEVICE=re.search(DEVICE_PATTERN,WINDOW_NAME).group()
+INITIAL_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (Initial)$')
+INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME)
 
-# Switch for MODE
+if INITIAL is not None:
+  # Initialization needed
+  MODE="Default"
+  NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|Initial|"+MODE+"|g'")
+  system.exec_command("xdotool search --name \""+WINDOW_NAME+"\" set_window --name \""+NEW_WINDOW_NAME+"\"")
+else:
+  # Initialization not needed, just display current information
+  WINDOW_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (.*)$')
+  MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
+
 match MODE:
-  case None:
-    store.set_global_value("gflmode",0)
-    MODE=store.get_global_value("gflmode")
-    MODE_STR = "Farming Type Layout"
-  case 0:
-    MODE_STR = "Farming Type Layout"
-  case 1:
-    MODE_STR = "Raiding Type Layout"
+  case "Default":
+    MODE_STR="No Type"
+  case "Farming":
+    MODE_STR="Farming Type"
+  case "Raiding":                                                       
+    MODE_STR="Raiding Type"
 
-# Create payload and send to notify-send
-payload = 'gflmode=' + str(MODE) + " (" + str(MODE_STR) + ')\n' + "device="+str(DEVICE)
+payload='Mode='+str(MODE)+" ("+str(MODE_STR)+')\n'+"device="+str(DEVICE)
 system.exec_command('notify-send "autokey-girlsfrontline" "'+payload+'"')
