@@ -2,8 +2,8 @@ WINDOW_NAME=window.get_active_title()
 import re
 DEVICE_PATTERN=re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
 DEVICE=re.search(DEVICE_PATTERN,WINDOW_NAME).group()
-INITIAL_PATTERN=re.compile(r'^Arknights - Genymotion - .* - (.*)$')
-INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME).group(1)
+INITIAL_PATTERN=re.compile(r'^Arknights - Genymotion - .* - (Initial)$')
+INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME)
 
 if INITIAL is not None:
   # Initialization needed
