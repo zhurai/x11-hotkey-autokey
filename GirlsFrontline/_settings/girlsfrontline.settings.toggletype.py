@@ -8,26 +8,26 @@ INITIAL_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (Initial)$')
 INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME)
 
 if INITIAL is not None:
-  # Initialization needed, do not do anything  
-  sys.exit()
+    # Initialization needed, do not do anything  
+    sys.exit()
 
 # Initialization not needed
 WINDOW_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (.*)$')
 MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
 
 match MODE:
-  case "Default":
-    # To Mode=Farming 
-    NEW_MODE="Farming"
-    NEW_MODE_STR="Farming Type"
-  case "Farming":
-    # To Mode=Raiding 
-    NEW_MODE="Raiding"
-    NEW_MODE_STR="Raiding Type"
-  case "Raiding":                                                       
-    # To Mode=Default 
-    NEW_MODE="Default"
-    NEW_MODE_STR="No Type"
+    case "Default":
+        # To Mode=Farming 
+        NEW_MODE="Farming"
+        NEW_MODE_STR="Farming Type"
+    case "Farming":
+        # To Mode=Raiding 
+        NEW_MODE="Raiding"
+        NEW_MODE_STR="Raiding Type"
+    case "Raiding":                                                       
+        # To Mode=Default 
+        NEW_MODE="Default"
+        NEW_MODE_STR="No Type"
 
 # Generate and update new Window Name 
 NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|"+MODE+"|"+NEW_MODE+"|g'")

@@ -6,22 +6,22 @@ INITIAL_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (Initial)$')
 INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME)
 
 if INITIAL is not None:
-  # Initialization needed
-  MODE="Default"
-  NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|Initial|"+MODE+"|g'")
-  system.exec_command("xdotool search --name \""+WINDOW_NAME+"\" set_window --name \""+NEW_WINDOW_NAME+"\"")
+    # Initialization needed
+    MODE="Default"
+    NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|Initial|"+MODE+"|g'")
+    system.exec_command("xdotool search --name \""+WINDOW_NAME+"\" set_window --name \""+NEW_WINDOW_NAME+"\"")
 else:
-  # Initialization not needed, just display current information
-  WINDOW_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (.*)$')
-  MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
+    # Initialization not needed, just display current information
+    WINDOW_PATTERN=re.compile(r'^Girls Frontline - Genymotion - .* - (.*)$')
+    MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
 
 match MODE:
-  case "Default":
-    MODE_STR="No Type"
-  case "Farming":
-    MODE_STR="Farming Type"
-  case "Raiding":                                                       
-    MODE_STR="Raiding Type"
+    case "Default":
+        MODE_STR="No Type"
+    case "Farming":
+        MODE_STR="Farming Type"
+    case "Raiding":                                                       
+        MODE_STR="Raiding Type"
 
 payload='Mode='+str(MODE)+" ("+str(MODE_STR)+')\n'+"device="+str(DEVICE)
 system.exec_command('notify-send "autokey-girlsfrontline" "'+payload+'"')
