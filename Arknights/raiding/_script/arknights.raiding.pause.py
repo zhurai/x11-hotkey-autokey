@@ -13,18 +13,18 @@ STAGEMODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(2)
 from random import randrange
 
 if MODE=="Raiding":
-  match STAGEMODE:
-    case "StandardKB":
-      # range 1454,34 -> 1541,99
-      x1=1454
-      x2=1541
-      y1=34
-      y2=99
-      system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
-    case "AlternateKB":
-      # range 1454,34 -> 1541,99
-      x1=1454
-      x2=1541
-      y1=34
-      y2=99
-      system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
+    match STAGEMODE:
+        case "StandardKB":
+            # range 1454,34 -> 1541,99
+            x1=1454
+            x2=1541
+            y1=34
+            y2=99
+            system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
+        case "AlternateKB":
+            # range 1454,34 -> 1541,99
+            x1=1454
+            x2=1541
+            y1=34
+            y2=99
+            system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))

@@ -8,22 +8,22 @@ INITIAL_PATTERN=re.compile(r'^Arknights - Genymotion - .* - (Initial)$')
 INITIAL=re.match(INITIAL_PATTERN,WINDOW_NAME)
 
 if INITIAL is not None:
-  # Initialization needed, do not do anything  
-  sys.exit()
+    # Initialization needed, do not do anything  
+    sys.exit()
 
 # Initialization not needed
 WINDOW_PATTERN=re.compile(r'^Arknights - Genymotion - .* - (.*) - (.*)$')
 STAGEMODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(2)
 
 match STAGEMODE:
-  case "StandardKB":
-    # To Mode=AlternateKB 
-    NEW_STAGEMODE="AlternateKB"
-    NEW_STAGEMODE_STR="Alternate Keyboard Layout"
-  case "AlternateKB":
-    # To Mode=StandardKB 
-    NEW_STAGEMODE="StandardKB"
-    NEW_STAGEMODE_STR="Standard Keyboard Layout"
+    case "StandardKB":
+        # To Mode=AlternateKB 
+        NEW_STAGEMODE="AlternateKB"
+        NEW_STAGEMODE_STR="Alternate Keyboard Layout"
+    case "AlternateKB":
+        # To Mode=StandardKB 
+        NEW_STAGEMODE="StandardKB"
+        NEW_STAGEMODE_STR="Standard Keyboard Layout"
 
 # Generate and update new Window Name 
 NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|"+STAGEMODE+"|"+NEW_STAGEMODE+"|g'")
