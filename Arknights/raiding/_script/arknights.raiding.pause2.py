@@ -1,5 +1,5 @@
 # assume 1600x900
-# Pause button
+# Pause button x2
 
 # Initial variables
 import sys
@@ -29,4 +29,4 @@ if MODE=="Raiding":
             y1=34
             y2=99
             system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
-            system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
+            system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))  
