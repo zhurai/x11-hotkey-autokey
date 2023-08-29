@@ -1,1 +1,0 @@
-engine.run_script("girlsfrontline.raiding.stage.start")

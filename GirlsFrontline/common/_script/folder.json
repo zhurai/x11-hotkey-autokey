@@ -1,11 +1,8 @@
 {
-    "type": "script",
-    "description": "girlsfrontline.raiding.stage.start",
-    "store": {},
+    "type": "folder",
+    "title": "_script",
     "modes": [],
     "usageCount": 0,
-    "prompt": false,
-    "omitTrigger": false,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],

@@ -1,13 +1,8 @@
 {
-    "type": "script",
-    "description": "girlsfrontline.raiding.stage.start.tab",
-    "store": {},
-    "modes": [
-        3
-    ],
+    "type": "folder",
+    "title": "start",
+    "modes": [],
     "usageCount": 0,
-    "prompt": false,
-    "omitTrigger": false,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],
@@ -19,7 +14,7 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": "<tab>"
+        "hotKey": null
     },
     "filter": {
         "regex": null,
