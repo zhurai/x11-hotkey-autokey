@@ -1,8 +1,13 @@
 {
-    "type": "folder",
-    "title": "generic",
-    "modes": [],
-    "usageCount": 0,
+    "type": "script",
+    "description": "girlsfrontline.farming.stage.planning.f",
+    "store": {},
+    "modes": [
+        3
+    ],
+    "usageCount": 9,
+    "prompt": false,
+    "omitTrigger": false,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],
@@ -14,7 +19,7 @@
     },
     "hotkey": {
         "modifiers": [],
-        "hotKey": null
+        "hotKey": "f"
     },
     "filter": {
         "regex": null,

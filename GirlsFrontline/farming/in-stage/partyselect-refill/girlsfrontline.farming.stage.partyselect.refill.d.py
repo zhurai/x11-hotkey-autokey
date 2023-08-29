@@ -1,0 +1,1 @@
+engine.run_script("girlsfrontline.farming.stage.partyselect.refill")

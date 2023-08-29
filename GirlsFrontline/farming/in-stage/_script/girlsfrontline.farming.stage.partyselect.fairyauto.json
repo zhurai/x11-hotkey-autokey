@@ -1,8 +1,11 @@
 {
-    "type": "folder",
-    "title": "_script",
+    "type": "script",
+    "description": "girlsfrontline.farming.stage.partyselect.fairyauto",
+    "store": {},
     "modes": [],
     "usageCount": 0,
+    "prompt": false,
+    "omitTrigger": false,
     "showInTrayMenu": false,
     "abbreviation": {
         "abbreviations": [],
