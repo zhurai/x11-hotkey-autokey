@@ -14,9 +14,9 @@ from random import randrange
 if MODE != "Farming":
     sys.exit()
 else:
-  # range 151,12 -> 238,63
-  x1=151
-  x2=238
-  y1=12
-  y2=63
-  system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
+    # range 151,12 -> 238,63
+    x1=151
+    x2=238
+    y1=12
+    y2=63
+    system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
