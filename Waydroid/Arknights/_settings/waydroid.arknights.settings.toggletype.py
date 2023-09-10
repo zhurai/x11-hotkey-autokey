@@ -1,0 +1,30 @@
+# Default, Farming, Raiding
+import sys
+WINDOW_NAME=window.get_active_title()
+import re
+DEVICE_PATTERN=re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
+DEVICE=re.search(DEVICE_PATTERN,WINDOW_NAME).group()
+WINDOW_PATTERN=re.compile(r'^Waydroid - Arknights - .* > (.*) - (.*)$')
+MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
+STAGEMODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(2)
+
+match MODE:
+    case "Default":
+        # To Mode=Farming 
+        NEW_MODE="Farming"
+        NEW_MODE_STR="Farming Type"
+    case "Farming":
+        # To Mode=Raiding 
+        NEW_MODE="Raiding"
+        NEW_MODE_STR="Raiding Type"
+    case "Raiding":                                                       
+        # To Mode=Default 
+        NEW_MODE="Default"
+        NEW_MODE_STR="No Type"
+
+# Generate and update new Window Name 
+NEW_WINDOW_NAME=system.exec_command("echo \""+WINDOW_NAME+"\" | sed -E 's|"+MODE+"|"+NEW_MODE+"|g'")
+system.exec_command("xdotool search --name \""+WINDOW_NAME+"\" set_window --name \""+NEW_WINDOW_NAME+"\"")
+
+# Display to user
+system.exec_command("notify-send \"autokey-arknights\" \"Mode="+str(NEW_MODE)+"\n"+str(NEW_MODE_STR)+"\"")

@@ -1,0 +1,1 @@
+engine.run_script("waydroid.arknights.raiding.speed")
