@@ -1,0 +1,1 @@
+engine.run_script("waydroid.pathtonowhere.pause")

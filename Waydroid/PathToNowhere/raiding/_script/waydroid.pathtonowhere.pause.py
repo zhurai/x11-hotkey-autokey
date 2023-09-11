@@ -1,9 +1,20 @@
+# Pause Button
+# assume 1920x1011
+
 # Initial variables
-DEVICE="192.168.7.10:5555"
+import sys
+WINDOW_NAME=window.get_active_title()
+import re
+DEVICE_PATTERN=re.compile(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\:\d{1,6})')
+DEVICE=re.search(DEVICE_PATTERN,WINDOW_NAME).group()
+WINDOW_PATTERN=re.compile(r'^Waydroid - PathToNowhere - .* > (.*)$')
+MODE=re.match(WINDOW_PATTERN,WINDOW_NAME).group(1)
 from random import randrange
 
-x1=2152
-x2=2217
-y1=41
-y2=100
-system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
+if MODE=="Raiding":
+    # range 1778,36 -> 1830,85
+    x1=1778
+    x2=1830
+    y1=36
+    y2=85
+    system.exec_command('adb -s '+DEVICE+' shell input tap '+str(randrange(x1,x2))+' '+str(randrange(y1,y2)))
