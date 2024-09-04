@@ -1,1 +1,0 @@
-engine.run_script("waydroid.pathtonowhere.back")
